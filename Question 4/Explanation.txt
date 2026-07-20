@@ -1,0 +1,78 @@
+Question 4: Real-Time Log Monitoring Using Linux Pipelines
+
+Objective:
+Design a command pipeline that continuously monitors a log file, extracts ERROR messages, stores them in a separate report file, and suppresses unnecessary output.
+
+Commands Executed and Explanation
+
+1. cd ~/LinuxLabAssignment_Modules5_10/Question4
+
+Explanation:
+Changed the current working directory to the Question4 folder where the log file and related files are stored.
+
+2. touch server.log
+
+Explanation:
+Created an empty log file that simulates a server log.
+
+3. cat server.log
+
+Explanation:
+Displayed the contents of the log file to verify that sample log entries were present.
+
+4. touch pipeline_commands.txt
+
+Explanation:
+Created a file to store the pipeline commands used in this exercise.
+
+5. rm -f error_report.txt
+
+Explanation:
+Removed any existing error report file to ensure that a new report is generated without old data.
+
+6. tail -f server.log 2>/dev/null | grep --line-buffered "ERROR" | tee error_report.txt
+
+Explanation:
+Continuously monitored the log file, filtered only the lines containing the word "ERROR", displayed them on the terminal, and simultaneously stored them in error_report.txt.
+
+Observed Output:
+
+ERROR Database connection failed
+ERROR Disk space low
+ERROR Memory Overflow
+ERROR CPU Temperature High
+
+7. cat error_report.txt
+
+Explanation:
+Displayed the contents of the generated error report to verify that all ERROR messages were successfully extracted and stored.
+
+Observed Output:
+
+ERROR Database connection failed
+ERROR Disk space low
+ERROR Memory Overflow
+ERROR CPU Temperature High
+
+Justification of Linux Commands
+
+* tail -f continuously monitors the log file and displays newly added entries in real time.
+* grep filters the log and displays only the lines containing the keyword "ERROR".
+* tee displays the filtered output on the terminal while simultaneously saving it to a file.
+* cat displays the contents of files for verification.
+* rm -f removes an existing file without displaying an error if the file does not exist.
+
+Justification of Pipes and Redirection
+
+* The pipe operator (|) passes the output of tail directly to grep without creating temporary files.
+* grep --line-buffered ensures that matching lines are displayed immediately instead of waiting for a buffer to fill.
+* tee writes the output to both the terminal and error_report.txt at the same time.
+* 2>/dev/null redirects error messages to /dev/null, preventing unnecessary messages from appearing on the terminal.
+
+How the Pipeline Improves Efficiency
+
+The pipeline continuously monitors the log file without repeatedly opening it. Only relevant ERROR messages are extracted, reducing unnecessary output. Using pipes allows commands to work together efficiently, while redirection and tee simplify logging and reporting without creating intermediate files.
+
+Conclusion
+
+The command pipeline successfully monitors a log file in real time, extracts ERROR messages, stores them in a separate report file, and suppresses unnecessary output using Linux pipes and redirection.

@@ -1,0 +1,99 @@
+Question 1: Duplicate Submission Detection and Backup
+
+Objective:
+Design a shell script that identifies duplicate submissions, backs up unique submissions, generates a processing report, and stores error messages separately.
+
+Commands Executed and Explanation
+
+1. cd ~/Linux_SGA/Question\ 1
+
+Explanation:
+Changed the current working directory to the Question 1 folder where all files related to the assignment are stored.
+
+2. mkdir submissions
+   mkdir backup
+
+Explanation:
+Created the 'submissions' directory to store student assignment files and the 'backup' directory to store unique files.
+
+3. echo "Hello World
+   This is file 1." > submissions/file1.txt
+
+   cp submissions/file1.txt submissions/file1_copy.txt
+
+   echo "Operating Systems
+   Linux Shell Scripting" > submissions/file2.txt
+
+   cp submissions/file2.txt submissions/file2_copy.txt
+
+   echo "Data Structures
+   Algorithms
+   Hash Tables" > submissions/file3.txt
+
+Explanation:
+Created sample submission files. The files 'file1_copy.txt' and 'file2_copy.txt' are exact copies of 'file1.txt' and 'file2.txt' respectively, and are used to simulate duplicate submissions.
+
+4. touch script.sh
+
+Explanation:
+Created the shell script file that contains the duplicate detection and backup logic.
+
+5. chmod +x script.sh
+
+Explanation:
+Made the shell script executable so it can be run directly from the terminal.
+
+6. ./script.sh
+
+Explanation:
+Executed the shell script. It scanned all submission files, detected duplicate files using MD5 checksums, copied only unique files into the backup directory, generated a report, and redirected any errors to a separate log file.
+
+7. cat report.txt
+
+Explanation:
+Displayed the generated report showing duplicate files detected, total files processed, duplicate files found, and unique files backed up.
+
+Observed Output:
+
+file1_copy.txt is a duplicate of file1.txt
+file2_copy.txt is a duplicate of file2.txt
+
+Total files processed : 5
+Duplicate files       : 2
+Files backed up       : 3
+
+8. cat errors.log
+
+Explanation:
+Displayed the error log. No errors were generated during execution, so the file remained empty.
+
+9. tree
+
+Explanation:
+Displayed the directory structure after execution, showing the submissions folder, backup folder, generated report, and error log.
+
+Justification of Linux Commands
+
+- mkdir creates directories required for storing submissions and backups.
+- echo creates sample submission files.
+- cp is used both to create duplicate test files and to copy unique files into the backup directory.
+- md5sum generates a checksum for each file, allowing duplicate files to be identified accurately based on their contents.
+- awk extracts only the checksum value from the md5sum output.
+- basename extracts only the filename from the complete file path.
+- chmod +x grants execute permission to the shell script.
+- cat displays the contents of the generated report and error log.
+- tree displays the complete directory structure of the project.
+
+Justification of Redirection Operators
+
+- > creates or overwrites files such as report.txt and errors.log.
+- >> appends new information to report.txt without overwriting previous content.
+- 2>> redirects only error messages to errors.log while keeping normal program output separate.
+
+File Handling Techniques
+
+The script processes each submission file individually using a loop. MD5 checksums are generated for every file and stored in an associative array. If a checksum has already been encountered, the file is identified as a duplicate and recorded in the report. Otherwise, the checksum is stored, the unique file is copied into the backup directory, and the backup counter is incremented. This approach ensures duplicate detection is based on file content rather than filenames.
+
+Conclusion
+
+The shell script successfully detected duplicate submissions, backed up only unique files, generated a processing report, and maintained a separate error log. Using MD5 checksums and Bash associative arrays provides an efficient and reliable solution for managing duplicate assignment submissions in a Linux environment.

@@ -1,0 +1,9 @@
+INFO Server started
+INFO User logged in
+ERROR Database connnection failed
+INFO Request received
+ERROR Disk space low
+INFO User Logout
+ERROR Memory Overflow
+INFO Backup Completed
+ERROR CPU Temperature High

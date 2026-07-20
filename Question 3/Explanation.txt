@@ -1,0 +1,77 @@
+Question 3: File Processing Using Linux System Calls
+
+Objective:
+Design a C program that creates a file, writes employee records, updates a specific record without rewriting the entire file, retrieves employee records efficiently, and demonstrates the use of Linux system calls.
+
+Commands Executed and Explanation
+
+1. mkdir 'Question 3'
+
+Explanation:
+Created a directory named Question 3 to store all files related to the program.
+
+2. cd 'Question 3'
+
+Explanation:
+Changed the current working directory to the Question 3 folder.
+
+3. touch file_processing.c
+
+Explanation:
+Created an empty C source file to implement the file-processing program.
+
+4. ls
+
+Explanation:
+Listed the contents of the current directory to verify that file_processing.c had been created successfully.
+
+5. vi file_processing.c
+
+Explanation:
+Opened the source file using the Vi editor and wrote the C program that performs file creation, writing, updating, and reading using Linux system calls.
+
+6. gcc file_processing.c -o file_processing
+
+Explanation:
+Compiled the C source file using the GCC compiler and generated an executable named file_processing. The program compiled successfully without any errors.
+
+7. ./file_processing
+
+Explanation:
+Executed the compiled program. It created a file named employees.txt, wrote three employee records, updated the second employee's salary without rewriting the entire file by using lseek(), retrieved the third employee record directly using read(), and displayed it on the terminal.
+
+Observed Output:
+
+Employee records written successfully.
+Second employee record updated.
+
+Retrieved Record:
+ID     : 103
+Name   : Charlie
+Salary : 55000.00
+
+8. ls
+
+Explanation:
+Displayed the contents of the directory after execution, confirming that employees.txt, file_processing, and file_processing.c were present.
+
+9. cat employees.txt
+
+Explanation:
+Displayed the contents of employees.txt. Since the program stores employee records in binary format using write(), the output appears as unreadable characters instead of plain text. This is expected because write() stores the raw bytes of the Employee structure.
+
+Justification of Linux System Calls
+
+• open() creates the employees.txt file and opens it with read and write permissions.
+• write() stores the employee records directly into the file and later overwrites only the required employee record.
+• lseek() moves the file pointer to the exact location of the employee record that needs to be updated or retrieved, enabling random access.
+• read() retrieves the required employee record directly from its location in the file.
+• close() closes the file descriptor after all file operations are completed, ensuring proper resource management.
+
+How the Program Updates Specific Records
+
+The program first creates employees.txt and writes three fixed-size employee records into it. To update the second employee's record, lseek() moves the file pointer to the beginning of the second record. The updated record is then written using write(), replacing only that record while leaving the remaining records unchanged. Later, lseek() is again used to move directly to the third employee's record, and read() retrieves only that record for display. This random-access approach avoids rewriting the entire file and improves efficiency.
+
+Conclusion
+
+The program successfully demonstrates low-level Linux file handling using open(), write(), lseek(), read(), and close(). It creates a file, writes employee records, updates a specific record efficiently without rewriting the entire file, retrieves a record directly from any location, and properly closes the file after completing all operations.

@@ -1,0 +1,6 @@
+file1_copy.txt is a duplicate of file1.txt
+file2_copy.txt is a duplicate of file2.txt
+
+Total files processed : 5
+Duplicate files       : 2
+Files backed up       : 3

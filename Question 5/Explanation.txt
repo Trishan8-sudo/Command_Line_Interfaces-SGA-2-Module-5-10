@@ -1,0 +1,60 @@
+Recovery Mechanisms in vi/vim
+
+When editing a critical configuration file, vi/vim provides several
+mechanisms to recover data after an unexpected system crash.
+
+Recovery Mechanisms
+
+1.  Swap File (.swp)
+
+-   Vim creates a hidden swap file while editing.
+-   It stores the latest unsaved changes.
+-   On reopening the file, Vim detects the swap file and offers recovery
+    using vim -r or the recovery prompt.
+-   Effectiveness: Excellent.
+
+2.  Undo History
+
+-   Allows reversing recent edits using u or :undo.
+-   Persistent undo is available only if the undofile option is enabled.
+-   Effectiveness: Limited after a crash unless persistent undo is
+    enabled.
+
+3.  Registers
+
+-   Stores deleted, yanked, and copied text during the editing session.
+-   Usually lost if Vim terminates unexpectedly.
+-   Effectiveness: Poor.
+
+4.  Backup Files
+
+-   If the backup or writebackup option is enabled, Vim creates a backup
+    copy before overwriting the original file.
+-   Preserves the last saved version but not unsaved edits.
+-   Effectiveness: Good.
+
+5.  Auto-Recovery
+
+-   When reopening the file, Vim detects the swap file and displays a
+    recovery prompt.
+-   Allows recovery of unsaved work from the swap file.
+-   Effectiveness: Excellent.
+
+Most Reliable Recovery Strategy
+
+The most reliable recovery strategy is to use Vim’s swap file together
+with its auto-recovery feature.
+
+Justification: - Automatically preserves unsaved changes while
+editing. - Allows recovery after crashes or power failures. - Restores
+the most recent editing state with minimal data loss. - More effective
+than backup files, which only contain the last saved version. - Undo
+history and registers are generally unavailable after a crash unless
+persistent undo is configured.
+
+Conclusion
+
+Using swap files with Vim’s built-in auto-recovery provides the safest
+and most reliable method for recovering unsaved work after a system
+crash. Enabling backup files and persistent undo offers additional
+protection but should be considered supplementary mechanisms.

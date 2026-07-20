@@ -1,0 +1,4 @@
+ERROR Database connnection failed
+ERROR Disk space low
+ERROR Memory Overflow
+ERROR CPU Temperature High

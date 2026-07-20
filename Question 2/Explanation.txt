@@ -1,0 +1,65 @@
+Question 2: Process Creation and Zombie Process Prevention
+
+Objective:
+Design a C program that creates multiple child processes using fork(), monitors their execution, prevents zombie processes, and terminates unresponsive child processes using signals.
+
+Commands Executed and Explanation
+
+1. cd ~/Linux_SGA/'Question 2'
+
+Explanation:
+Changed the current working directory to the Question 2 folder where the C source file and related files are stored.
+
+2. touch process_monitor.c
+
+Explanation:
+Created an empty C source file to implement the process monitoring program.
+
+3. ls
+
+Explanation:
+Listed the files in the current directory to verify that process_monitor.c had been created successfully.
+
+4. vi process_monitor.c
+
+Explanation:
+Opened the source file using the Vi editor and wrote the C program that creates, monitors, and manages child processes.
+
+5. gcc process_monitor.c -o process_monitor
+
+Explanation:
+Compiled the C source code using the GCC compiler and generated an executable named process_monitor. The compilation completed successfully without errors.
+
+6. ./process_monitor
+
+Explanation:
+Executed the compiled program. The parent process created three child processes using fork(). Two child processes completed their tasks normally, while one child simulated an unresponsive process by running indefinitely. The parent monitored each child using waitpid(). When the unresponsive child exceeded the timeout period, the parent terminated it using the SIGKILL signal and then collected its exit status to prevent it from becoming a zombie process.
+
+Observed Output:
+
+Child 1 (PID: 15823) started
+Child 2 (PID: 15824) started
+Child 3 (PID: 15825) started
+Child 1 completed
+Child 3 completed
+Child 1 exited normally.
+Child 2 (PID 15824) is unresponsive. Terminating...
+Child 3 exited normally.
+All child processes handled.
+
+Justification of System Calls
+
+• fork() creates new child processes that execute concurrently with the parent process.
+• getpid() obtains the unique Process ID (PID) of each child process for identification.
+• sleep() simulates processing time and creates a timeout period for monitoring child processes.
+• waitpid() monitors child processes and collects their exit status, preventing zombie processes.
+• kill() sends the SIGKILL signal to terminate an unresponsive child process.
+• exit() terminates a child process after it completes its assigned task.
+
+How Process Creation, Waiting, and Signal Handling Work Together
+
+The parent process first creates multiple child processes using fork(). Each child executes independently. Two child processes simulate normal execution by completing after a short delay, while one child simulates an unresponsive process by running indefinitely. The parent periodically checks the status of each child using waitpid() with the WNOHANG option, allowing it to monitor processes without blocking. If a child process finishes normally, the parent collects its exit status immediately, preventing zombie processes. If a child remains unresponsive beyond the specified timeout period, the parent sends a SIGKILL signal using kill() to terminate it. The parent then calls waitpid() again to collect the terminated child's exit status, ensuring that no zombie processes remain in the system.
+
+Conclusion
+
+The program successfully demonstrates Linux process management using fork(), waitpid(), and signals. It creates multiple child processes, monitors their execution, terminates unresponsive processes using SIGKILL, and prevents zombie processes by collecting the exit status of every child process. This approach ensures efficient and reliable process management for applications such as web servers.
